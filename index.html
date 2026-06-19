@@ -116,8 +116,8 @@
 
                                 <h4>Discord</h4>
                                 <p>BigTreeMaximus</p>
-
                         </div>
+                        </a>
                     </div>
 
                     <div class="skill-card">
@@ -129,6 +129,7 @@
                             <h4>Youtube</h4>
                             <p>No One Knows me</p>
                         </div>
+                        </a>
                     </div>
 
                     <div class="skill-card">
@@ -140,6 +141,7 @@
                             <h4>Instagram</h4>
                             <p>@erl.dhani</p>
                         </div>
+                        </a>
                     </div>
 
                     <div class="skill-card">
@@ -151,6 +153,7 @@
                             <h4>Spotify</h4>
                             <p>BigTreeMaximus</p>
                         </div>
+                        </a>
                     </div>
 
                     <div class="skill-card">
@@ -162,24 +165,84 @@
                             <h4>Linkedln</h4>
                             <p>Erlangga Ajiputra Ramadhani</p>
                         </div>
+                        </a>
                     </div>
 
                 </div>
 
             </div>
 
-        <div id="constellationModal" class="modal">
-
-    <span class="modal-close">&times;</span>
-
-    <img id="modalImg" class="modal-img">
+        </section>
 
     </main>
 
+    <div id="constellationModal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img id="modalImg" class="modal-img">
+    </div>
+
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .constellation-img {
+            cursor: pointer;
+        }
+    </style>
+
     <script src="script.js"></script>
+     <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const modal = document.getElementById('constellationModal');
+            const modalImg = document.getElementById('modalImg');
+            const closeBtn = document.querySelector('.modal-close');
+            const galleryImgs = document.querySelectorAll('.constellation-img');
 
+            galleryImgs.forEach(function (img) {
+                img.addEventListener('click', function () {
+                    modal.classList.add('active');
+                    modalImg.src = this.src;
+                });
+            });
 
+            closeBtn.addEventListener('click', function () {
+                modal.classList.remove('active');
+            });
 
-</div>
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+    </script>
+
 </body>
 </html>
